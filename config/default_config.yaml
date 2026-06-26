@@ -1,0 +1,50 @@
+detection:
+  model: "yolov8n.pt"
+  confidence_threshold: 0.45
+  iou_threshold: 0.5
+  device: "cpu"
+  target_classes:
+    - 0  # person
+
+tracking:
+  max_age: 30
+  n_init: 3
+  max_iou_distance: 0.7
+  max_cosine_distance: 0.3
+  nn_budget: 100
+
+threat_analysis:
+  loitering:
+    enabled: true
+    time_threshold_seconds: 60
+    min_displacement_pixels: 50
+  altercation:
+    enabled: true
+    proximity_threshold_pixels: 80
+    velocity_threshold: 15.0
+    min_people: 2
+  intrusion:
+    enabled: true
+
+alerts:
+  log_to_file: true
+  log_dir: "logs"
+  email:
+    enabled: false
+    smtp_server: ""
+    smtp_port: 587
+    sender: ""
+    password: ""
+    recipients: []
+  cooldown_seconds: 30
+
+video:
+  default_source: 0
+  frame_width: 1280
+  frame_height: 720
+  fps: 30
+
+dashboard:
+  title: "AI Surveillance System"
+  page_icon: "🔒"
+  theme: "dark"

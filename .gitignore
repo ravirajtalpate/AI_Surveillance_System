@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.env
+*.pt
+logs/*.jsonl
+recordings/*
+assets/*.mp4
+assets/*.avi
+.pytest_cache/
+.streamlit/secrets.toml
+venv/
+.venv/
