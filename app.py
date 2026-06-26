@@ -221,23 +221,25 @@ st.markdown(
 col1, col2, col3, col4 = st.columns(4)
 
 
-def _metric_card(col, label: str, value: str, icon: str) -> None:
-    col.markdown(
-        f"""
-        <div class="metric-card">
-            <div style="font-size:1.5rem;">{icon}</div>
-            <div class="metric-value">{value}</div>
-            <div class="metric-label">{label}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+def _metric_card_html(label: str, value: str, icon: str) -> str:
+    return f"""
+    <div class="metric-card">
+        <div style="font-size:1.5rem;">{icon}</div>
+        <div class="metric-value">{value}</div>
+        <div class="metric-label">{label}</div>
+    </div>
+    """
 
 
-_metric_card(col1, "Tracked Objects", "0", "\U0001f464")
-_metric_card(col2, "Active Threats", "0", "\u26a0\ufe0f")
-_metric_card(col3, "Processing FPS", "0.0", "\u26a1")
-_metric_card(col4, "Total Alerts", "0", "\U0001f514")
+metric_ph1 = col1.empty()
+metric_ph2 = col2.empty()
+metric_ph3 = col3.empty()
+metric_ph4 = col4.empty()
+
+metric_ph1.markdown(_metric_card_html("Tracked Objects", "0", "\U0001f464"), unsafe_allow_html=True)
+metric_ph2.markdown(_metric_card_html("Active Threats", "0", "\u26a0\ufe0f"), unsafe_allow_html=True)
+metric_ph3.markdown(_metric_card_html("Processing FPS", "0.0", "\u26a1"), unsafe_allow_html=True)
+metric_ph4.markdown(_metric_card_html("Total Alerts", "0", "\U0001f514"), unsafe_allow_html=True)
 
 st.markdown("---")
 
@@ -379,10 +381,10 @@ if start_btn:
 
             # update metrics
             history = pipeline.get_alert_history()
-            col1.metric("Tracked Objects", len(tracked))
-            col2.metric("Active Threats", len(threats))
-            col3.metric("FPS", f"{pipeline.get_fps():.1f}")
-            col4.metric("Total Alerts", len(history))
+            metric_ph1.markdown(_metric_card_html("Tracked Objects", str(len(tracked)), "\U0001f464"), unsafe_allow_html=True)
+            metric_ph2.markdown(_metric_card_html("Active Threats", str(len(threats)), "\u26a0\ufe0f"), unsafe_allow_html=True)
+            metric_ph3.markdown(_metric_card_html("Processing FPS", f"{pipeline.get_fps():.1f}", "\u26a1"), unsafe_allow_html=True)
+            metric_ph4.markdown(_metric_card_html("Total Alerts", str(len(history)), "\U0001f514"), unsafe_allow_html=True)
 
             # threat log
             if history:
